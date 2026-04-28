@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensorika Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060912;
+  --bg2: #0c1220;
+  --bg3: #111827;
+  --surface: #131d33;
+  --border: rgba(255,255,255,0.07);
+  --accent: #e8ff47;
+  --accent2: #00d4ff;
+  --text: #e8eaf0;
+  --muted: #6b7a99;
+  --white: #ffffff;
+  --nav-h: 72px;
+  --radius: 14px;
+}
+body.light {
+  --bg: #f5f6fa;
+  --bg2: #ebedf5;
+  --bg3: #e0e3ef;
+  --surface: #ffffff;
+  --border: rgba(0,0,0,0.09);
+  --text: #111827;
+  --muted: #6b7a99;
+  --white: #111827;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+
+/* NAVBAR */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 9999;
+  background: rgba(6,9,18,0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: background .3s;
+}
+body.light .nav { background: rgba(245,246,250,0.92); }
+.nav__inner {
+  max-width: 1440px; margin: 0 auto;
+  padding: 0 32px; height: 100%;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* LOGO */
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; flex-shrink: 0; margin-right: 16px;
+}
+.logo__mark {
+  width: 38px; height: 38px;
+  background: var(--accent); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.logo__mark span {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 17px; color: #000; line-height: 1;
+}
+.logo__text {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 15px; letter-spacing: 2px;
+  color: var(--text); text-transform: uppercase;
+}
+
+/* NAV LIST */
+.nav__list { list-style: none; display: flex; align-items: center; gap: 1px; flex: 1; }
+.nav__item { position: relative; }
+.nav__btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 8px 12px; font-size: 13px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--muted); background: none; border: none;
+  border-radius: 8px; cursor: pointer; white-space: nowrap;
+  transition: color .2s, background .2s; text-decoration: none;
+}
+.nav__btn:hover, .nav__item.open > .nav__btn { color: var(--text); background: var(--surface); }
+.nav__chev { width: 11px; height: 11px; transition: transform .25s; stroke: currentColor; }
+.nav__item.open > .nav__btn .nav__chev { transform: rotate(180deg); }
+
+/* MEGA */
+.mega {
+  position: absolute; top: calc(100% + 10px); left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 620px; background: var(--bg2);
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .2s, transform .2s, visibility .2s; z-index: 9998;
+}
+.nav__item.open > .mega { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.mega__grid { display: flex; gap: 0; }
+.mega__col { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 130px; }
+.mega__col + .mega__col { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--border); }
+.mega__item {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 9px; font-size: 12.5px; font-weight: 500;
+  color: var(--muted); text-decoration: none;
+  border-radius: 7px; white-space: nowrap;
+  transition: color .15s, background .15s, padding-left .15s;
+}
+.nav__item.open .mega__item { animation: fadeSlide .22s ease both; animation-delay: calc(var(--i,0) * 20ms); }
+@keyframes fadeSlide { from { opacity:0; transform:translateX(-4px); } to { opacity:1; transform:none; } }
+.mega__item:hover { color: var(--text); background: var(--surface); padding-left: 14px; }
+.mega__item--dim { opacity: 0.35; cursor: default; }
+.mega__item--dim:hover { background: none; padding-left: 9px; }
+.mega__robot { width: 110px; display: flex; align-items: center; justify-content: center; padding-left: 8px; }
+.mega__robot img { width: 90px; filter: drop-shadow(0 0 12px rgba(232,255,71,.2)); animation: bob 3.5s ease-in-out infinite; }
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+
+/* BACKDROP */
+.nav__backdrop {
+  position: fixed; inset: var(--nav-h) 0 0;
+  background: rgba(0,0,0,0.48); backdrop-filter: blur(3px);
+  z-index: 9800; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.nav__backdrop.show { opacity: 1; pointer-events: auto; }
+
+/* RIGHT */
+.nav__right { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0; }
+.nav__icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: color .2s, border-color .2s;
+}
+.nav__icon:hover { color: var(--text); border-color: rgba(255,255,255,.15); }
+.lang { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.lang__btn {
+  padding: 6px 10px; font-size: 11.5px; font-weight: 700;
+  font-family: 'Syne', sans-serif; background: none; border: none;
+  color: var(--muted); cursor: pointer; transition: color .2s, background .2s; letter-spacing: .5px;
+}
+.lang__btn.active { background: var(--accent); color: #000; border-radius: 7px; }
+.nav__cta {
+  padding: 8px 20px; background: var(--accent); color: #000;
+  font-size: 13px; font-weight: 700; font-family: 'Syne', sans-serif;
+  border: none; border-radius: 8px; cursor: pointer; letter-spacing: .3px;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 4px 18px rgba(232,255,71,.25);
+}
+.nav__cta:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(232,255,71,.35); }
+
+.nav-spacer { height: var(--nav-h); }
+
+/* HERO */
+.hero {
+  position: relative; min-height: 88vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 80px 32px; overflow: hidden;
+}
+.hero__g1 {
+  position: absolute; width: 640px; height: 640px;
+  background: radial-gradient(circle, rgba(232,255,71,.1) 0%, transparent 68%);
+  top: 50%; left: 50%; transform: translate(-50%,-55%); pointer-events: none;
+}
+.hero__g2 {
+  position: absolute; width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(0,212,255,.07) 0%, transparent 68%);
+  top: 25%; right: 8%; pointer-events: none;
+}
+.hero__content { position: relative; z-index: 1; max-width: 800px; }
+.hero__tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border: 1px solid rgba(232,255,71,.28);
+  border-radius: 100px; font-size: 11.5px; font-weight: 600;
+  color: var(--accent); margin-bottom: 28px;
+  letter-spacing: 1.2px; text-transform: uppercase;
+}
+.hero__tag::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent);
+}
+.hero__title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(44px, 7vw, 86px); font-weight: 800;
+  line-height: 1.05; color: var(--white);
+  margin-bottom: 24px; letter-spacing: -2px;
+}
+.hero__title em { font-style: normal; color: var(--accent); }
+.hero__sub {
+  font-size: clamp(14px, 2vw, 17px); color: var(--muted);
+  line-height: 1.75; max-width: 540px; margin: 0 auto 40px; font-weight: 400;
+}
+.hero__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  padding: 13px 32px; background: var(--accent); color: #000;
+  font-size: 14px; font-weight: 700; font-family: 'Syne', sans-serif;
+  border: none; border-radius: 11px; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 26px rgba(232,255,71,.3); letter-spacing: .3px;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(232,255,71,.4); }
+.btn-ghost {
+  padding: 12px 28px; background: var(--surface); color: var(--text);
+  font-size: 14px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+  border: 1px solid var(--border); border-radius: 11px; cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.18); background: var(--bg3); }
+.stats {
+  display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+  margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--border);
+}
+.stat__num { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; color: var(--white); }
+.stat__num span { color: var(--accent); }
+.stat__label { font-size: 12.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+/* STUDENTS */
+.section { padding: 72px 32px; max-width: 1440px; margin: 0 auto; }
+.section__title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(26px, 4vw, 40px); font-weight: 800;
+  color: var(--white); margin-bottom: 40px; line-height: 1.1;
+}
+.section__title span { color: var(--accent); }
+
+.filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; }
+.tab {
+  padding: 7px 16px; border-radius: 100px;
+  font-size: 12.5px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: all .2s;
+}
+.tab:hover { color: var(--text); border-color: rgba(255,255,255,.14); }
+.tab.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+.student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 16px; }
+.student-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px; cursor: pointer;
+  transition: border-color .2s, transform .22s, box-shadow .22s;
+  text-decoration: none; animation: cardIn .38s ease both;
+}
+@keyframes cardIn { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+.student-card:hover {
+  border-color: rgba(232,255,71,.3);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+}
+.student-card__img {
+  width: 56px; height: 56px; border-radius: 11px;
+  object-fit: cover; flex-shrink: 0; border: 1.5px solid var(--border);
+}
+.student-card__info { flex: 1; min-width: 0; }
+.student-card__major {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.1px; color: var(--accent); margin-bottom: 3px;
+}
+.student-card__name {
+  font-size: 13.5px; font-weight: 700; color: var(--white);
+  font-family: 'Syne', sans-serif;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.student-card__group {
+  font-size: 11px; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
+}
+.student-card__arrow {
+  width: 26px; height: 26px; border-radius: 7px;
+  border: 1px solid var(--border); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background .2s, color .2s;
+}
+.student-card:hover .student-card__arrow { background: var(--accent); color: #000; border-color: var(--accent); }
+
+/* ══════════════════════════════
+   LOGIN MODAL
+══════════════════════════════ */
+.login-overlay {
+  position: fixed; inset: 0; z-index: 10200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  opacity: 0; visibility: hidden;
+  transition: opacity .28s, visibility .28s, backdrop-filter .28s, background .28s;
+}
+.login-overlay.show {
+  opacity: 1; visibility: visible;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.login-modal {
+  position: relative;
+  width: 100%; max-width: 440px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 44px 40px 40px;
+  box-shadow: 0 32px 80px rgba(0,0,0,.7);
+  transform: translateY(20px) scale(.97);
+  transition: transform .32s cubic-bezier(.22,1,.36,1);
+}
+.login-overlay.show .login-modal { transform: translateY(0) scale(1); }
+
+/* close */
+.login-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: none; border: 1px solid var(--border);
+  color: var(--muted); font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s, color .2s;
+}
+.login-close:hover { background: var(--surface); color: var(--text); }
+
+/* logo block */
+.login-logo {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  margin-bottom: 32px;
+}
+.login-logo__mark {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.login-logo__mark span {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 22px; color: #000; line-height: 1;
+}
+.login-logo__name {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 13px; letter-spacing: 2.5px;
+  color: var(--text); text-transform: uppercase;
+}
+.login-tagline {
+  font-size: 12px; color: var(--muted); margin-top: 2px; text-align: center;
+}
+
+/* title */
+.login-title {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 22px; color: var(--white);
+  text-align: center; margin-bottom: 6px;
+}
+.login-sub {
+  font-size: 13px; color: var(--muted);
+  text-align: center; margin-bottom: 28px; line-height: 1.5;
+}
+
+/* fields */
+.login-field { margin-bottom: 14px; position: relative; }
+.login-field label {
+  display: block; font-size: 11.5px; font-weight: 600;
+  letter-spacing: .8px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 7px;
+}
+.login-field input {
+  width: 100%;
+  background: var(--bg3);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 13px 44px 13px 16px;
+  font-size: 14px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text); outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.login-field input::placeholder { color: var(--muted); font-weight: 400; }
+.login-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232,255,71,.12);
+  background: var(--surface);
+}
+.login-field__icon {
+  position: absolute; right: 14px; bottom: 14px;
+  color: var(--muted); pointer-events: none;
+}
+.login-field__eye {
+  position: absolute; right: 14px; bottom: 13px;
+  color: var(--muted); cursor: pointer;
+  background: none; border: none; padding: 0;
+  display: flex; align-items: center;
+  transition: color .2s;
+}
+.login-field__eye:hover { color: var(--text); }
+
+/* remember + forgot */
+.login-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22px; margin-top: 4px;
+}
+.login-remember {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12.5px; color: var(--muted); cursor: pointer; user-select: none;
+}
+.login-remember input[type="checkbox"] {
+  width: 16px; height: 16px; accent-color: var(--accent);
+  cursor: pointer; border-radius: 4px;
+}
+.login-forgot {
+  font-size: 12.5px; color: var(--accent);
+  background: none; border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-weight: 500;
+  transition: opacity .2s;
+}
+.login-forgot:hover { opacity: .75; }
+
+/* submit */
+.login-submit {
+  width: 100%; padding: 14px;
+  background: var(--accent); color: #000;
+  font-size: 14px; font-weight: 800;
+  font-family: 'Syne', sans-serif; letter-spacing: .5px;
+  border: none; border-radius: 11px; cursor: pointer;
+  transition: transform .18s, box-shadow .18s, background .18s;
+  box-shadow: 0 6px 24px rgba(232,255,71,.28);
+}
+.login-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(232,255,71,.4);
+}
+.login-submit:active { transform: translateY(0); }
+
+/* divider */
+.login-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 20px 0; color: var(--muted); font-size: 11.5px;
+}
+.login-divider::before, .login-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* social */
+.login-socials { display: flex; gap: 10px; }
+.login-social {
+  flex: 1; padding: 11px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 12.5px; font-weight: 600; color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.login-social:hover { border-color: rgba(255,255,255,.16); color: var(--text); background: var(--bg3); }
+.login-social svg { flex-shrink: 0; }
+
+/* error shake */
+@keyframes loginShake {
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  60%{transform:translateX(6px)}
+  80%{transform:translateX(-3px)}
+}
+.login-modal.shake { animation: loginShake .35s ease; }
+
+/* error text */
+.login-error {
+  font-size: 12px; color: #ff6b6b; margin-top: -8px;
+  margin-bottom: 10px; padding-left: 4px; display: none;
+}
+.login-error.show { display: block; }
+
+/* SEARCH */
+.search-overlay {
+  position: fixed; inset: 0; z-index: 10100;
+  background: rgba(0,0,0,.82); backdrop-filter: blur(8px);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 110px; opacity: 0; visibility: hidden;
+  transition: opacity .2s, visibility .2s;
+}
+.search-overlay.show { opacity: 1; visibility: visible; }
+.search-box {
+  width: 100%; max-width: 560px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,.7);
+  transform: translateY(-12px); transition: transform .22s;
+}
+.search-overlay.show .search-box { transform: translateY(0); }
+.search-wrap {
+  display: flex; align-items: center; gap: 11px;
+  padding: 15px 18px; border-bottom: 1px solid var(--border);
+}
+.search-wrap svg { color: var(--accent); flex-shrink: 0; }
+.search-wrap input {
+  flex: 1; background: none; border: none; outline: none;
+  font-size: 14.5px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif; color: var(--text);
+}
+.search-wrap input::placeholder { color: var(--muted); }
+.search-close {
+  background: none; border: none; color: var(--muted);
+  font-size: 17px; cursor: pointer; padding: 4px 7px;
+  border-radius: 6px; transition: color .15s, background .15s;
+}
+.search-close:hover { color: var(--text); background: var(--surface); }
+.search-results { max-height: 360px; overflow-y: auto; padding: 6px 0; }
+.search-results::-webkit-scrollbar { width: 3px; }
+.search-results::-webkit-scrollbar-thumb { background: rgba(232,255,71,.3); border-radius: 4px; }
+.search-result {
+  display: flex; align-items: center; gap: 13px;
+  padding: 9px 18px; text-decoration: none; transition: background .15s;
+}
+.search-result:hover { background: var(--surface); }
+.search-result img {
+  width: 42px; height: 42px; border-radius: 9px;
+  object-fit: cover; flex-shrink: 0; border: 1px solid var(--border);
+}
+.search-result__name { font-size: 13px; font-weight: 700; color: var(--white); }
+.search-result__sub { font-size: 11px; color: var(--accent); font-weight: 600; }
+.search-hint { padding: 20px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+  max-width: 1440px; margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#" class="logo">
+      <div class="logo__mark"><span>S</span></div>
+      <span class="logo__text">Sensorika</span>
+    </a>
+
+    <ul class="nav__list">
+      <li class="nav__item">
+        <a href="#" class="nav__btn" data-uz="Bosh Sahifa" data-ru="Главная">Bosh Sahifa</a>
+      </li>
+
+      <li class="nav__item has-mega">
+        <button class="nav__btn">
+          <span data-uz="Kurslar" data-ru="Курсы">Kurslar</span>
+          <svg class="nav__chev" viewBox="0 0 20 20" fill="none" stroke-width="2.5"><polyline points="4 7 10 13 16 7"/></svg>
+        </button>
+        <div class="mega">
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a href="#" class="mega__item">ChatGPT</a>
+              <a href="#" class="mega__item" data-uz="Neyrotarmoqlar" data-ru="Нейросети">Neyrotarmoqlar</a>
+              <a href="#" class="mega__item" data-uz="Vebinarlar" data-ru="Вебинары">Vebinarlar</a>
+              <a href="#" class="mega__item" data-uz="Master-klasslar" data-ru="Мастер-классы">Master-klasslar</a>
+              <a href="#" class="mega__item" data-uz="Video blok" data-ru="Видео блок">Video blok</a>
+            </div>
+            <div class="mega__col">
+              <a href="#" class="mega__item">PROMPT INJINIRING</a>
+              <a href="#" class="mega__item" data-uz="Rasm yaratish" data-ru="Создание изображений">Rasm yaratish</a>
+              <a href="#" class="mega__item" data-uz="Video yaratish" data-ru="Создание видео">Video yaratish</a>
+              <a href="#" class="mega__item" data-uz="Audio yozish" data-ru="Аудио запись">Audio yozish</a>
+            </div>
+            <div class="mega__col">
+              <a href="#" class="mega__item" data-uz="DASTURLASH" data-ru="ПРОГРАММИРОВАНИЕ">DASTURLASH</a>
+              <a href="#" class="mega__item" data-uz="GPT-agent yaratish" data-ru="Создание GPT-агента">GPT-agent yaratish</a>
+              <a href="#" class="mega__item" data-uz="GPT-bot yaratish" data-ru="Создание GPT-бота">GPT-bot yaratish</a>
+              <a href="#" class="mega__item mega__item--dim">Coming soon</a>
+            </div>
+            <div class="mega__robot">
+              <img src="https://img.icons8.com/3d-fluency/200/robot-2.png" alt="">
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="nav__item has-mega">
+        <button class="nav__btn">
+          <span data-uz="Neyrotarmoqlar" data-ru="Нейросети">Neyrotarmoqlar</span>
+          <svg class="nav__chev" viewBox="0 0 20 20" fill="none" stroke-width="2.5"><polyline points="4 7 10 13 16 7"/></svg>
+        </button>
+        <div class="mega">
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a href="#" class="mega__item">CoPilot</a>
+              <a href="#" class="mega__item">DeepSeek</a>
+              <a href="#" class="mega__item">Gemini</a>
+              <a href="#" class="mega__item">Grok</a>
+              <a href="#" class="mega__item">Claude</a>
+              <a href="#" class="mega__item">Perplexity</a>
+            </div>
+            <div class="mega__col">
+              <a href="#" class="mega__item" data-uz="Tekst yozish" data-ru="Написание текстов">Tekst yozish</a>
+              <a href="#" class="mega__item" data-uz="Foto generator" data-ru="Фото генератор">Foto generator</a>
+              <a href="#" class="mega__item" data-uz="Video yaratish" data-ru="Создание видео">Video yaratish</a>
+              <a href="#" class="mega__item" data-uz="Ovoz yozish" data-ru="Запись голоса">Ovoz yozish</a>
+            </div>
+            <div class="mega__col">
+              <a href="#" class="mega__item" data-uz="Sayt yaratish" data-ru="Создание сайта">Sayt yaratish</a>
+              <a href="#" class="mega__item" data-uz="Bot yasash" data-ru="Создание ботов">Bot yasash</a>
+              <a href="#" class="mega__item" data-uz="Dastur yozish" data-ru="Написание кода">Dastur yozish</a>
+              <a href="#" class="mega__item" data-uz="SMM va Reklama" data-ru="SMM и Реклама">SMM va Reklama</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="nav__item has-mega">
+        <button class="nav__btn">
+          <span data-uz="Kasblar" data-ru="Профессии">Kasblar</span>
+          <svg class="nav__chev" viewBox="0 0 20 20" fill="none" stroke-width="2.5"><polyline points="4 7 10 13 16 7"/></svg>
+        </button>
+        <div class="mega">
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a href="#" class="mega__item" data-uz="O'qituvchilar uchun" data-ru="Для учителей">O'qituvchilar uchun</a>
+              <a href="#" class="mega__item" data-uz="Studentlar uchun" data-ru="Для студентов">Studentlar uchun</a>
+              <a href="#" class="mega__item" data-uz="Rahbarlar uchun" data-ru="Для руководителей">Rahbarlar uchun</a>
+              <a href="#" class="mega__item" data-uz="Tadbirkorlar uchun" data-ru="Для предпринимателей">Tadbirkorlar uchun</a>
+            </div>
+            <div class="mega__col">
+              <a href="#" class="mega__item" data-uz="Dizaynerlar uchun" data-ru="Для дизайнеров">Dizaynerlar uchun</a>
+              <a href="#" class="mega__item" data-uz="Dasturchilar uchun" data-ru="Для разработчиков">Dasturchilar uchun</a>
+              <a href="#" class="mega__item" data-uz="Marketologlar uchun" data-ru="Для маркетологов">Marketologlar uchun</a>
+              <a href="#" class="mega__item" data-uz="Frilanserlar uchun" data-ru="Для фрилансеров">Frilanserlar uchun</a>
+            </div>
+            <div class="mega__col">
+              <a href="#" class="mega__item" data-uz="Blogerlar uchun" data-ru="Для блогеров">Blogerlar uchun</a>
+              <a href="#" class="mega__item" data-uz="Shifokorlar uchun" data-ru="Для врачей">Shifokorlar uchun</a>
+              <a href="#" class="mega__item" data-uz="Buxgalterlar uchun" data-ru="Для бухгалтеров">Buxgalterlar uchun</a>
+              <a href="#" class="mega__item" data-uz="Ishsizlar uchun" data-ru="Для безработных">Ishsizlar uchun</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="nav__item has-mega">
+        <button class="nav__btn">
+          <span data-uz="Bitiruvchilar" data-ru="Выпускники">Bitiruvchilar</span>
+          <svg class="nav__chev" viewBox="0 0 20 20" fill="none" stroke-width="2.5"><polyline points="4 7 10 13 16 7"/></svg>
+        </button>
+        <div class="mega">
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a href="#students" class="mega__item" data-uz="TOP Bitiruvchilar" data-ru="ТОП Выпускников">TOP Bitiruvchilar</a>
+              <a href="#students" class="mega__item" data-uz="Python dasturlash" data-ru="Python программирование">Python dasturlash</a>
+              <a href="#students" class="mega__item" data-uz="Prompt injiniring" data-ru="Промпт инжиниринг">Prompt injiniring</a>
+              <a href="#students" class="mega__item" data-uz="Data Science" data-ru="Data Science">Data Science</a>
+            </div>
+            <div class="mega__col">
+              <a href="#students" class="mega__item">Front-End</a>
+              <a href="#students" class="mega__item">Back-End</a>
+              <a href="#students" class="mega__item">AutoCad</a>
+              <a href="#students" class="mega__item">SMM</a>
+            </div>
+            <div class="mega__robot" style="align-items:center">
+              <img src="https://img.icons8.com/3d-fluency/200/robot-2.png" alt="">
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="nav__item has-mega">
+        <button class="nav__btn">
+          <span data-uz="Menyu" data-ru="Меню">Menyu</span>
+          <svg class="nav__chev" viewBox="0 0 20 20" fill="none" stroke-width="2.5"><polyline points="4 7 10 13 16 7"/></svg>
+        </button>
+        <div class="mega">
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a href="#" class="mega__item" data-uz="Yangiliklar" data-ru="Новости">Yangiliklar</a>
+              <a href="#" class="mega__item" data-uz="Xizmatlar" data-ru="Услуги">Xizmatlar</a>
+              <a href="#" class="mega__item" data-uz="Biz haqimizda" data-ru="О нас">Biz haqimizda</a>
+              <a href="#" class="mega__item" data-uz="Jamoamiz" data-ru="Наша команда">Jamoamiz</a>
+            </div>
+            <div class="mega__col">
+              <a href="#" class="mega__item">Portfolio</a>
+              <a href="#" class="mega__item" data-uz="Filiallar" data-ru="Филиалы">Filiallar</a>
+              <a href="#" class="mega__item" data-uz="Franshiza" data-ru="Франшиза">Franshiza</a>
+              <a href="#" class="mega__item" data-uz="Hamkorlar" data-ru="Партнеры">Hamkorlar</a>
+            </div>
+            <div class="mega__col">
+              <a href="#" class="mega__item" data-uz="Shaxsiy kabinet" data-ru="Личный кабинет">Shaxsiy kabinet</a>
+              <a href="#" class="mega__item" data-uz="Murojaat qilish" data-ru="Обратная связь">Murojaat qilish</a>
+              <a href="#" class="mega__item" data-uz="Savol-Javoblar" data-ru="Вопрос-Ответ">Savol-Javoblar</a>
+              <a href="#" class="mega__item" data-uz="Narx siyosati" data-ru="Ценовая политика">Narx siyosati</a>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="nav__right">
+      <button class="nav__icon" id="searchBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="nav__icon" id="themeBtn">
+        <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="lang">
+        <button class="lang__btn active" id="langUz" onclick="setLang('uz')">UZ</button>
+        <button class="lang__btn" id="langRu" onclick="setLang('ru')">RU</button>
+      </div>
+      <button class="nav__cta" data-uz="Kirish" data-ru="Войти" onclick="openLogin()">Kirish</button>
+    </div>
+  </div>
+  <div class="nav__backdrop" id="backdrop"></div>
+</nav>
+
+<div class="nav-spacer"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__g1"></div>
+  <div class="hero__g2"></div>
+  <div class="hero__content">
+    <div class="hero__tag" data-uz="✦ O'zbekistonning yetakchi IT akademiyasi" data-ru="✦ Ведущая IT академия Узбекистана">✦ O'zbekistonning yetakchi IT akademiyasi</div>
+    <h1 class="hero__title">
+      <span data-uz="Kelajak" data-ru="Твоё">Kelajak</span>
+      <em data-uz=" bu yerda" data-ru=" будущее"> bu yerda</em><br>
+      <span data-uz="boshlanadi" data-ru="начинается здесь">boshlanadi</span>
+    </h1>
+    <p class="hero__sub" data-uz="Zamonaviy texnologiyalar, sun'iy intellekt va dasturlash sohasida professional ko'nikma orttiring." data-ru="Получите профессиональные навыки в сфере современных технологий, искусственного интеллекта и программирования.">
+      Zamonaviy texnologiyalar, sun'iy intellekt va dasturlash sohasida professional ko'nikma orttiring.
+    </p>
+    <div class="hero__actions">
+      <button class="btn-primary" data-uz="O'qishni boshlash" data-ru="Начать обучение">O'qishni boshlash</button>
+      <button class="btn-ghost" data-uz="Kurslarni ko'rish" data-ru="Смотреть курсы">Kurslarni ko'rish</button>
+    </div>
+    <div class="stats">
+      <div>
+        <div class="stat__num">50<span>+</span></div>
+        <div class="stat__label" data-uz="Bitiruvchilar" data-ru="Выпускников">Bitiruvchilar</div>
+      </div>
+      <div>
+        <div class="stat__num">11<span>+</span></div>
+        <div class="stat__label" data-uz="Yo'nalishlar" data-ru="Направлений">Yo'nalishlar</div>
+      </div>
+      <div>
+        <div class="stat__num">5<span>★</span></div>
+        <div class="stat__label" data-uz="Reyting" data-ru="Рейтинг">Reyting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section class="section" id="students">
+  <h2 class="section__title">
+    <span data-uz="Bizning " data-ru="Наши ">Bizning </span><span data-uz="Bitiruvchilar" data-ru="Выпускники">Bitiruvchilar</span>
+  </h2>
+
+  <div class="filter-tabs" id="filterTabs">
+    <button class="tab active" data-filter="all" data-uz="Barchasi" data-ru="Все">Barchasi</button>
+    <button class="tab" data-filter="Python dasturlash">Python</button>
+    <button class="tab" data-filter="Promt Engineering">Prompt Eng.</button>
+    <button class="tab" data-filter="Front-End dasturlash">Front-End</button>
+    <button class="tab" data-filter="Back-End dasturlash">Back-End</button>
+    <button class="tab" data-filter="Data Science">Data Science</button>
+    <button class="tab" data-filter="AutoCad">AutoCad</button>
+    <button class="tab" data-filter="SMM">SMM</button>
+    <button class="tab" data-filter="Grafik dizayn" data-uz="Grafik dizayn" data-ru="Гр. дизайн">Grafik dizayn</button>
+    <button class="tab" data-filter="Frilansing / Top o'quvchilar" data-uz="Frilansing" data-ru="Фриланс">Frilansing</button>
+    <button class="tab" data-filter="Kompyuter savodxonligi" data-uz="Kompyuter" data-ru="Компьютер">Kompyuter</button>
+  </div>
+
+  <div class="student-grid" id="studentGrid"></div>
+</section>
+
+<footer>
+  <span style="font-size:13px;color:var(--muted)">© 2026 <strong style="font-family:'Syne',sans-serif;color:var(--accent)">Sensorika Academy</strong></span>
+  <span style="font-size:12px;color:var(--muted)" data-uz="Barcha huquqlar himoyalangan" data-ru="Все права защищены">Barcha huquqlar himoyalangan</span>
+</footer>
+
+<!-- SEARCH -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Qidirish..." autocomplete="off">
+      <button class="search-close" id="searchClose">✕</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint" id="searchHint">Ism, yo'nalish yoki guruh bo'yicha qidiring</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const Students = [
+  {id:1,major:"Python dasturlash",fio:"BATUROV SAMIR SUXROB O'G'LI",group:"PYTHON 36 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_52_2026-03-04_07-57-25.webp"},
+  {id:2,major:"Python dasturlash",fio:"ZAYNITDINOV FIRDAVS BAXTIYOR O`G`LI",group:"PYTHON 36 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_40_2026-03-04_07-57-25.webp"},
+  {id:3,major:"Python dasturlash",fio:"VALIJONOV ULUG'BEK",group:"PYTHON 36 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_67_2026-03-04_07-57-25.webp"},
+  {id:4,major:"Python dasturlash",fio:"VAHOBOV ISROIL",group:"PYTHON 36 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_19_2026-03-04_07-57-25.webp"},
+  {id:5,major:"Python dasturlash",fio:"GASANATOV ARTYOM",group:"PYTHON 36 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_37_2026-03-04_07-57-25.webp"},
+  {id:6,major:"Promt Engineering",fio:"OLIMOV SHOXRUZ",group:"Promt engineering 1 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-12/thumbs/1765343257_1765343197165.png"},
+  {id:7,major:"Promt Engineering",fio:"YUNUSOV JAHONGIR",group:"Promt engineering 3 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-05/medium/1747379425_photo_26_2025-05-16_11-58-16.jpg"},
+  {id:8,major:"Promt Engineering",fio:"SHOKIROV SHOXRUX",group:"Promt engineering 3 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-05/medium/1747379661_photo_44_2025-05-16_11-58-16.jpg"},
+  {id:9,major:"Promt Engineering",fio:"XAMROYEV BEHRUZ",group:"Promt engineering 3 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-05/medium/1747379551_photo_42_2025-05-16_11-58-16.jpg"},
+  {id:10,major:"Promt Engineering",fio:"HALIMOV MEHAMMADALI",group:"Promt engineering 3 - guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-05/medium/1747379175_photo_20_2025-05-16_11-58-16.jpg"},
+  {id:11,major:"Kompyuter savodxonligi",fio:"MUXIDDINOV TEMUR",group:"Tezkor Kompyuter savodxonligi o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_3_2026-02-19_10-21-48.webp"},
+  {id:12,major:"Kompyuter savodxonligi",fio:"URINOV BOBUR",group:"Tezkor Kompyuter savodxonligi o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_4_2026-02-23_10-23-06.webp"},
+  {id:13,major:"Kompyuter savodxonligi",fio:"SADULLAYEVA SAODAT",group:"Tezkor Kompyuter savodxonligi o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_2026-02-13_15-48-40.webp"},
+  {id:14,major:"Kompyuter savodxonligi",fio:"ZOYIROVA GULRUX",group:"Tezkor Kompyuter savodxonligi o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_6_2026-02-19_10-21-48.webp"},
+  {id:15,major:"Kompyuter savodxonligi",fio:"QO'LDOSHEV RUSTAMJON",group:"Tezkor Kompyuter savodxonligi o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-01/medium/1769749251_photo_4_2026-01-30_09-57-58.jpg"},
+  {id:16,major:"Frilansing / Top o'quvchilar",fio:"KARIMOV BEHRUZJON",group:"FRILANSING o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2023-02/medium/1675855576_photo_2023-02-08_14-41-01.jpg"},
+  {id:17,major:"Frilansing / Top o'quvchilar",fio:"JILYAEV BOGDAN",group:"FRILANSING o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2022-12/medium/1671353598_photo_2022-12-18_13-48-37-2.jpg"},
+  {id:18,major:"Frilansing / Top o'quvchilar",fio:"SIMONENKOVA MARIYA",group:"FRILANSING o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2022-11/medium/1668936082_photo_2022-11-19_18-54-34-5.jpg"},
+  {id:19,major:"Frilansing / Top o'quvchilar",fio:"TO'XTAYEV AKMAL",group:"FRILANSING o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2022-11/medium/1667792228_photo_2022-11-07_08-11-26.jpg"},
+  {id:20,major:"Frilansing / Top o'quvchilar",fio:"KLICHEV ASADBEK",group:"FRILANSING o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2022-10/medium/1667102942_photo_2022-10-30_08-51-15-3.jpg"},
+  {id:21,major:"Data Science",fio:"USMANQULOV SARDORBEK",group:"DATA SCIENCE DASTURLASH O'QUV KURSI BITIRUVCHISI!",rasm:"https://sensorika.academy/uploads/posts/2024-02/medium/1708060897_photo_2024-02-16_08-34-20-5.jpg"},
+  {id:22,major:"Data Science",fio:"MALIKOVA MASHHURA",group:"DATA SCIENCE DASTURLASH O'QUV KURSI BITIRUVCHISI!",rasm:"https://sensorika.academy/uploads/posts/2024-02/medium/1708060955_photo_2024-02-16_08-34-22-3.jpg"},
+  {id:23,major:"Data Science",fio:"HAYDAROV MIRONSHOX",group:"DATA SCIENCE DASTURLASH O'QUV KURSI BITIRUVCHISI!",rasm:"https://sensorika.academy/uploads/posts/2024-02/medium/1708060751_photo_2024-02-16_08-34-21.jpg"},
+  {id:24,major:"Data Science",fio:"QODIROV BEGZOD",group:"DATA SCIENCE DASTURLASH O'QUV KURSI BITIRUVCHISI!",rasm:"https://sensorika.academy/uploads/posts/2024-02/medium/1708060751_photo_2024-02-16_08-34-20.jpg"},
+  {id:25,major:"Data Science",fio:"SAYFIEV SUXROB",group:"DATA SCIENCE DASTURLASH O'QUV KURSI BITIRUVCHISI!",rasm:"https://sensorika.academy/uploads/posts/2024-02/medium/1708060581_photo_2024-02-16_08-34-18.jpg"},
+  {id:26,major:"AutoCad",fio:"IBRAGIMOV SHAXRUZBEK",group:"AutoCAD o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-05/medium/1746701817_photo_4_2025-05-08_15-55-30.jpg"},
+  {id:27,major:"AutoCad",fio:"ABDULLAYEVA GO'ZAL",group:"AutoCAD o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-04/medium/1745642729_photo_5_2025-04-26_09-42-04.jpg"},
+  {id:28,major:"AutoCad",fio:"HAFIZOVA FARANGIZ",group:"AutoCAD o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-12/medium/1765615550_photo_1_2025-12-13_13-42-41.jpg"},
+  {id:29,major:"AutoCad",fio:"DJURAKULOV IXTIYOR",group:"AutoCAD o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-07/medium/1752588222_photo_4_2025-07-15_19-02-11.jpg"},
+  {id:30,major:"AutoCad",fio:"BAXRIDDINOV MEXRIDDIN",group:"AutoCAD o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-04/medium/1744439706_photo_2_2025-04-12_11-34-10.jpg"},
+  {id:31,major:"Front-End dasturlash",fio:"RAXMONOVA DIYORA NODIR QIZI",group:"FRONT-END 54 -guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_10_2026-02-19_09-42-11.webp"},
+  {id:32,major:"Front-End dasturlash",fio:"YARKULOV AKBARJON ALISHEROVICH",group:"FRONT-END 54 -guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_21_2026-02-19_09-42-11.webp"},
+  {id:33,major:"Front-End dasturlash",fio:"YUSUFOV IBROHIM",group:"FRONT-END 54 -guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_5_2026-02-20_14-12-44.webp"},
+  {id:34,major:"Front-End dasturlash",fio:"SHAMSIYEV TIGRAN",group:"FRONT-END 54 -guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_18_2026-02-19_09-42-11.webp"},
+  {id:35,major:"Front-End dasturlash",fio:"RAXMATOV SHOXJAHON",group:"FRONT-END 54 -guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_2026-02-19_09-19-21.webp"},
+  {id:36,major:"Back-End dasturlash",fio:"O'KTAMOV USMON",group:"Fullstack guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2022-03/medium/1647574673_usmon3.jpg"},
+  {id:37,major:"Back-End dasturlash",fio:"QAHRAMONOV DAVRON",group:"Fullstack guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-12/thumbs/1765343238_1765343224001.png"},
+  {id:38,major:"Back-End dasturlash",fio:"UMRZOQOV SARVARJON",group:"Fullstack guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-12/thumbs/1765343297_1765343249003.png"},
+  {id:39,major:"Back-End dasturlash",fio:"AXMEDOV SARVAR",group:"Fullstack guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-12/medium/1764669310_photo_7_2025-12-02_14-49-53.jpg"},
+  {id:40,major:"Back-End dasturlash",fio:"RAVSHANOVA MALIKA",group:"Fullstack guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2025-10/medium/1759720815_photo_3_2025-10-06_08-17-24.jpg"},
+  {id:41,major:"SMM",fio:"NASIMOV OG'ABEK",group:"SMM - o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2023-02/medium/1677063889_1677063851823.png"},
+  {id:42,major:"SMM",fio:"BAXTIYOROV AZIZJON",group:"SMM - o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2022-03/medium/1648284120_photo_2022-03-26_13-41-04-2.jpg"},
+  {id:43,major:"SMM",fio:"ZOKIROVA MAXFUZA",group:"SMM - o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2022-03/medium/1647056637_maxfuza.jpg"},
+  {id:44,major:"SMM",fio:"SUNNATOV SIROJIDDIN",group:"SMM - o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2022-03/medium/1647056710_sunnatov.jpg"},
+  {id:45,major:"SMM",fio:"RAIMOV ABDUMALIK",group:"SMM - o'quv kursi bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2022-03/medium/1647056779_abdumalik.jpg"},
+  {id:46,major:"Grafik dizayn",fio:"BOTIROV DOSTONBEK",group:"3DsMAX guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_10_2026-02-26_17-41-08.webp"},
+  {id:47,major:"Grafik dizayn",fio:"SHONAZAROV SHAMSIDDIN",group:"3DsMAX guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_5_2026-02-26_17-41-08.webp"},
+  {id:48,major:"Grafik dizayn",fio:"MAXMUDOV SARDORBEK",group:"3DsMAX guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/1771469710_photo_2026-02-13_15-48-40.webp"},
+  {id:49,major:"Grafik dizayn",fio:"ERBUTAYEV XURSHIDJON",group:"3DsMAX guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/thumbs/1771424157_photo_2026-02-13_13-52-35.webp"},
+  {id:50,major:"Grafik dizayn",fio:"ABDURAIMOV BEXRUZJON",group:"3DsMAX 29-guruh bitiruvchisi",rasm:"https://sensorika.academy/uploads/posts/2026-02/medium/1770467514_photo_6_2026-02-07_17-30-22.jpg"},
+];
+
+/* LANG */
+let currentLang = 'uz';
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('langUz').classList.toggle('active', lang === 'uz');
+  document.getElementById('langRu').classList.toggle('active', lang === 'ru');
+  document.querySelectorAll('[data-uz]').forEach(el => {
+    const v = el.getAttribute('data-' + lang);
+    if (v) el.textContent = v;
+  });
+  document.getElementById('searchInput').placeholder = lang === 'uz' ? 'Qidirish...' : 'Поиск...';
+  const h = document.getElementById('searchHint');
+  if (h) h.textContent = lang === 'uz' ? "Ism, yo'nalish yoki guruh bo'yicha qidiring" : "Поиск по имени, направлению или группе";
+  renderCards(activeFilter);
+}
+
+/* THEME */
+const MOON = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+const SUN = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>`;
+const themeIcon = document.getElementById('themeIcon');
+if (localStorage.getItem('sensorika-theme') === 'light') { document.body.classList.add('light'); themeIcon.innerHTML = SUN; }
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const l = document.body.classList.toggle('light');
+  themeIcon.innerHTML = l ? SUN : MOON;
+  localStorage.setItem('sensorika-theme', l ? 'light' : 'dark');
+});
+
+/* MEGA NAV */
+const backdrop = document.getElementById('backdrop');
+let openItem = null;
+function openMega(item) {
+  if (openItem && openItem !== item) closeMega(openItem);
+  item.classList.add('open'); backdrop.classList.add('show'); openItem = item;
+}
+function closeMega(item) {
+  if (!item) return;
+  item.classList.remove('open'); backdrop.classList.remove('show'); openItem = null;
+}
+document.querySelectorAll('.nav__item.has-mega').forEach(item => {
+  item.querySelectorAll('.mega__col').forEach(col => {
+    col.querySelectorAll('.mega__item').forEach((mi, i) => mi.style.setProperty('--i', i));
+  });
+  item.addEventListener('mouseenter', () => openMega(item));
+  item.addEventListener('mouseleave', () => closeMega(item));
+});
+backdrop.addEventListener('click', () => closeMega(openItem));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMega(openItem); closeSearch(); } });
+
+/* CARDS */
+let activeFilter = 'all';
+function renderCards(filter) {
+  activeFilter = filter;
+  const grid = document.getElementById('studentGrid');
+  grid.innerHTML = '';
+  const list = filter === 'all' ? Students : Students.filter(s => s.major === filter);
+  const arrowIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  list.forEach((s, idx) => {
+    const a = document.createElement('a');
+    a.className = 'student-card';
+    a.href = '#'; a.style.animationDelay = (idx * 25) + 'ms';
+    a.innerHTML = `
+      <img class="student-card__img" src="${s.rasm}" alt="${s.fio}" onerror="this.src='https://img.icons8.com/3d-fluency/94/user-male-circle.png'">
+      <div class="student-card__info">
+        <div class="student-card__major">${s.major}</div>
+        <div class="student-card__name">${s.fio}</div>
+        <div class="student-card__group">${s.group}</div>
+      </div>
+      <div class="student-card__arrow">${arrowIcon}</div>`;
+    grid.appendChild(a);
+  });
+}
+document.getElementById('filterTabs').addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  renderCards(tab.dataset.filter);
+});
+renderCards('all');
+
+/* SEARCH */
+const searchOverlay = document.getElementById('searchOverlay');
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+function openSearch() { searchOverlay.classList.add('show'); setTimeout(() => searchInput.focus(), 80); }
+function closeSearch() {
+  searchOverlay.classList.remove('show'); searchInput.value = '';
+  searchResults.innerHTML = `<p class="search-hint" id="searchHint">${currentLang === 'uz' ? "Ism, yo'nalish yoki guruh bo'yicha qidiring" : "Поиск по имени, направлению или группе"}</p>`;
+}
+function hl(t, q) {
+  if (!q) return t;
+  return t.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),
+    '<mark style="background:rgba(232,255,71,.28);color:inherit;border-radius:3px;padding:0 2px">$1</mark>');
+}
+document.getElementById('searchBtn').addEventListener('click', openSearch);
+document.getElementById('searchClose').addEventListener('click', closeSearch);
+searchOverlay.addEventListener('click', e => { if (e.target === searchOverlay) closeSearch(); });
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) { searchResults.innerHTML = `<p class="search-hint" id="searchHint">${currentLang === 'uz' ? "Ism, yo'nalish yoki guruh bo'yicha qidiring" : "Поиск..."}</p>`; return; }
+  const found = Students.filter(s => s.fio.toLowerCase().includes(q) || s.major.toLowerCase().includes(q) || s.group.toLowerCase().includes(q));
+  if (!found.length) { searchResults.innerHTML = `<p class="search-hint">${currentLang === 'uz' ? 'Topilmadi' : 'Не найдено'}: <b>${searchInput.value}</b></p>`; return; }
+  searchResults.innerHTML = found.map(s => `
+    <a href="#" class="search-result" onclick="return false">
+      <img src="${s.rasm}" alt="${s.fio}" onerror="this.src='https://img.icons8.com/3d-fluency/94/user-male-circle.png'">
+      <div><div class="search-result__name">${hl(s.fio, q)}</div><div class="search-result__sub">${hl(s.major, q)}</div></div>
+    </a>`).join('');
+});
+/* LOGIN JS */
+function openLogin() {
+  document.getElementById('loginOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('loginUsername').focus(), 120);
+}
+function closeLogin() {
+  document.getElementById('loginOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+  document.getElementById('loginError').classList.remove('show');
+  document.getElementById('loginUsername').value = '';
+  document.getElementById('loginPassword').value = '';
+}
+document.getElementById('loginOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeLogin();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLogin();
+});
+
+// Eye toggle
+document.getElementById('eyeBtn').addEventListener('click', function() {
+  const inp = document.getElementById('loginPassword');
+  const isText = inp.type === 'text';
+  inp.type = isText ? 'password' : 'text';
+  this.innerHTML = isText
+    ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
+    : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+});
+
+// Submit
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const u = document.getElementById('loginUsername').value.trim();
+  const p = document.getElementById('loginPassword').value;
+  const err = document.getElementById('loginError');
+  if (!u || !p) {
+    err.textContent = "Iltimos, barcha maydonlarni to'ldiring";
+    err.classList.add('show');
+    document.getElementById('loginModal').classList.add('shake');
+    setTimeout(() => document.getElementById('loginModal').classList.remove('shake'), 400);
+    return;
+  }
+  err.classList.remove('show');
+  const btn = document.getElementById('loginSubmitBtn');
+  btn.textContent = '...';
+  btn.disabled = true;
+  setTimeout(() => { btn.textContent = 'Kirish'; btn.disabled = false; closeLogin(); }, 1200);
+});
+</script
+
+<!-- ══════════════ LOGIN MODAL ══════════════ -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-modal" id="loginModal">
+    <button class="login-close" onclick="closeLogin()">✕</button>
+
+    <div class="login-logo">
+      <div class="login-logo__mark"><span>S</span></div>
+      <div class="login-logo__name">Sensorika Academy</div>
+      <div class="login-tagline">O'quv platformasiga xush kelibsiz</div>
+    </div>
+
+    <div class="login-title">Kirish</div>
+    <div class="login-sub">Shaxsiy kabinetingizga kiring</div>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="login-field">
+        <label>Foydalanuvchi nomi</label>
+        <input type="text" id="loginUsername" placeholder="username yoki email" autocomplete="off"/>
+        <span class="login-field__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="login-field">
+        <label>Parol</label>
+        <input type="password" id="loginPassword" placeholder="Parolingizni kiriting" autocomplete="off"/>
+        <button type="button" class="login-field__eye" id="eyeBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="login-error" id="loginError"></div>
+
+      <div class="login-row">
+        <label class="login-remember">
+          <input type="checkbox"/> Eslab qolish
+        </label>
+        <button type="button" class="login-forgot">Parolni unutdingizmi?</button>
+      </div>
+
+      <button type="submit" class="login-submit" id="loginSubmitBtn">Kirish</button>
+    </form>
+
+    <div class="login-divider">yoki</div>
+
+    <div class="login-socials">
+      <button class="login-social">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Google
+      </button>
+      <button class="login-social">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.41 2.87 8.16 6.84 9.49.5.09.68-.22.68-.48v-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0112 6.84c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z" fill="#fff"/></svg>
+        GitHub
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
